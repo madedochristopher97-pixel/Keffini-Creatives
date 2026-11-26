@@ -94,7 +94,7 @@ Home, Projects, Contact, Thank You, Privacy.
 
 - "Handles Link" hover (from recording): pill fills black, label + arrow turn cream (`.project-detail a.framer-j01zZ` in `pages/projectDetail.css`, `.story__btn` in `pages/storyDetail.css`). Wombman's live Handles Link on Framer points to https://www.instagram.com/_wombman/ (not yet set here).
 
-- Foundations of Movement (F.O.M. Studio, newest): 8-chapter `StoryDetail` project, images + `merch-tee.mp4` (28 MB, lazy `preload=none`; compress before launch) in `public/images/fom/`. Copy written from the posters. Home Latest Works now: F.O.M., BZK, Ivory, Lunari (kazi Citas dropped off the grid). Chapters can have an optional `video`.
+- Foundations of Movement (F.O.M. Studio, newest): 8-chapter `StoryDetail` project, images + `merch-tee.mp4` (compressed 2026-11-26 from 27 MB 2160x2698 to 1.6 MB 1080x1350: H.264 CRF 23, preset slow, faststart, no audio; lazy `preload=none`; poster = the 1200px copy via `sizedCopy`) in `public/images/fom/`. Copy written from the posters. Home Latest Works now: F.O.M., BZK, Ivory, Lunari (kazi Citas dropped off the grid). Chapters can have an optional `video`.
 
 - Squeaky Clean (cleaning company; logo + thank-you cards + poster): `StoryDetail` project, images in `public/images/squeaky/`, cover/hero = Q icon on foam. Copy written from the artwork; Year/Timeline unconfirmed. IG link guessed from the card handle @Squeakyclean_. Home Latest Works now: Squeaky Clean, F.O.M., BZK, Ivory (Lunari dropped off the grid). StoryDetail grids support cols 1-4.
 

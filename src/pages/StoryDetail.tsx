@@ -7,6 +7,7 @@ import SEO from '../components/layout/SEO'
 import { useBreakpoint } from '../components/framer/_responsive-runtime.js'
 import { useScrollReveal } from '../utils/effects/useScrollReveal'
 import ResponsiveImg from '../components/common/ResponsiveImg'
+import { sizedCopy } from '../utils/responsiveImages'
 import BeforeAfter from '../components/projects/BeforeAfter'
 
 // Rendered image widths (match storyDetail.css) so phones pick a small resized copy.
@@ -124,7 +125,7 @@ export default function StoryDetail({ project }) {
           <p>{c.body}</p>
           {c.beforeAfter && <BeforeAfter {...c.beforeAfter} name={project.title.split(' – ')[0]} />}
           {c.banner && <div className="story__banner"><ResponsiveImg src={c.banner} sizes={HERO_SIZES} alt="" loading="lazy" /></div>}
-          {c.video && <div className="story__banner"><video src={c.video} poster={c.images[0]} controls muted loop playsInline preload="none" /></div>}
+          {c.video && <div className="story__banner"><video src={c.video} poster={c.images[0] && sizedCopy(c.images[0], 1200)} controls muted loop playsInline preload="none" /></div>}
           {c.images.length > 0 && <div className={'story__grid story__grid--' + (c.cols || 2)}>
             {c.images.map((src, i) => <ResponsiveImg key={i} src={src} sizes={GRID_SIZES[c.cols || 2] || GRID_SIZES[2]} alt={c.heading} loading="lazy" />)}
           </div>}

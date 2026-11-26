@@ -60,3 +60,10 @@ export function capSizes(sizes: string | undefined): string {
     return `${cond}calc(${len} * ${DPR_FACTOR.toFixed(3)})`
   }).join(', ')
 }
+
+/** URL of the smallest resized copy at least `minWidth` px wide (for spots that take one URL, e.g. a video poster). */
+export function sizedCopy(src: string, minWidth: number): string {
+  const e = IMAGES[strip(src)]
+  const w = e?.s.find(x => x >= minWidth)
+  return w ? variant(strip(src), w, 'webp') : src
+}
