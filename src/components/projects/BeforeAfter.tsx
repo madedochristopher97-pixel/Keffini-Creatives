@@ -7,6 +7,8 @@ export interface BeforeAfterProps {
   before: string
   /** Screen recording of the new site (landscape). */
   after: string
+  /** Optional smaller copy of `after` for phones (frame is ~360px wide there). */
+  afterSmall?: string
   /** Frame shown before the recording plays. */
   poster: string
   /** Live site URL, shown in the browser bar. */
@@ -27,7 +29,7 @@ function Chrome({ url, old }: { url: string; old?: boolean }) {
 }
 
 /** Plays only while on screen; starts paused for reduced motion; pause button for everyone. */
-function Recording({ src, poster, name }: { src: string; poster: string; name: string }) {
+function Recording({ src, small, poster, name }: { src: string; small?: string; poster: string; name: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   const userPaused = useRef(false)
@@ -55,7 +57,7 @@ function Recording({ src, poster, name }: { src: string; poster: string; name: s
     <div className="ba__screen">
       <video
         ref={ref}
-        src={src}
+        src={small ? undefined : src}
         poster={poster}
         muted
         loop
@@ -64,7 +66,11 @@ function Recording({ src, poster, name }: { src: string; poster: string; name: s
         aria-label={`Screen recording of the new ${name} homepage`}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-      />
+      >
+        {/* Full size first so browsers that ignore `media` take it; phones skip to the small copy. */}
+        {small && <source src={src} type="video/mp4" media="(min-width: 900px)" />}
+        {small && <source src={small} type="video/mp4" />}
+      </video>
       <button type="button" className="ba__play" onClick={toggle} aria-label={playing ? 'Pause recording' : 'Play recording'}>
         {playing ? <span className="ba__pause" /> : <span className="ba__tri" />}
       </button>
@@ -73,7 +79,7 @@ function Recording({ src, poster, name }: { src: string; poster: string; name: s
 }
 
 /** Website redesign presentation: small auto-scrolling "Before" frame, large landscape "After" recording. */
-export default function BeforeAfter({ before, after, poster, url, name }: BeforeAfterProps) {
+export default function BeforeAfter({ before, after, afterSmall, poster, url, name }: BeforeAfterProps) {
   return (
     <div className="ba">
       <figure className="ba__frame ba__frame--before">
@@ -90,7 +96,7 @@ export default function BeforeAfter({ before, after, poster, url, name }: Before
         <figcaption className="ba__label ba__label--after">After</figcaption>
         <div className="ba__window">
           <Chrome url={url} />
-          <Recording src={after} poster={poster} name={name} />
+          <Recording src={after} small={afterSmall} poster={poster} name={name} />
         </div>
       </figure>
     </div>

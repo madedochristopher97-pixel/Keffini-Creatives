@@ -25,7 +25,7 @@ export interface ProjectDetail {
     video?: string
     link?: { label: string; href: string }
     /** Website redesign presentation (old full-page screenshot vs a recording of the new site). */
-    beforeAfter?: { before: string; after: string; poster: string; url: string }
+    beforeAfter?: { before: string; after: string; afterSmall?: string; poster: string; url: string }
   }[]
   /** Label for the top link button (default "Handles Link"). */
   linkLabel?: string
@@ -104,6 +104,7 @@ export const PROJECTS: ProjectDetail[] = [
         beforeAfter: {
           before: '/images/mdarasa/before.webp',
           after: '/images/mdarasa/after.mp4',
+          afterSmall: '/images/mdarasa/after-720.mp4',
           poster: '/images/mdarasa/after-poster.webp',
           url: 'https://mdarasa.com',
         },
