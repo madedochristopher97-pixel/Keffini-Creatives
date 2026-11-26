@@ -81,3 +81,7 @@ html.lenis, html.lenis body { height: auto; }
   white-space: nowrap;
   border-width: 0;
 }
+
+/* ResponsiveImg: <picture> wrappers are display:contents inside grids; keep their <source>
+   elements out of the layout so they don't become empty grid cells. */
+picture > source { display: none; }

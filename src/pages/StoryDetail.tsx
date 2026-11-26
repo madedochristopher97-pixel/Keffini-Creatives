@@ -8,6 +8,15 @@ import { useBreakpoint } from '../components/framer/_responsive-runtime.js'
 import { useScrollReveal } from '../utils/effects/useScrollReveal'
 import ResponsiveImg from '../components/common/ResponsiveImg'
 import BeforeAfter from '../components/projects/BeforeAfter'
+
+// Rendered image widths (match storyDetail.css) so phones pick a small resized copy.
+const HERO_SIZES = '(min-width: 1440px) 1248px, 90vw'
+const GRID_SIZES: Record<number, string> = {
+  1: '(max-width: 599px) 92vw, 720px',
+  2: '(max-width: 599px) 92vw, (min-width: 1440px) 612px, 45vw',
+  3: '(max-width: 599px) 92vw, (max-width: 899px) 45vw, (min-width: 1440px) 400px, 30vw',
+  4: '(max-width: 599px) 92vw, (max-width: 899px) 45vw, (min-width: 1440px) 300px, 22vw',
+}
 import './storyDetail.css'
 
 /** Multi-chapter case study (title, facts, hero, numbered chapters with image grids). Data: ProjectDetail.chapters */
@@ -108,16 +117,16 @@ export default function StoryDetail({ project }) {
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
       </section>
-      <div className="story__hero"><ResponsiveImg src={project.images[0]} sizes="(min-width: 1440px) 1248px, 90vw" alt={project.title} priority style={{ objectPosition: project.heroPosition || 'center' }} /></div>
+      <div className="story__hero"><ResponsiveImg src={project.images[0]} sizes={HERO_SIZES} alt={project.title} priority style={{ objectPosition: project.heroPosition || 'center' }} /></div>
       {project.chapters.map(c => (
         <section className="story__chapter" key={c.heading}>
           <h2>{c.heading}</h2>
           <p>{c.body}</p>
           {c.beforeAfter && <BeforeAfter {...c.beforeAfter} name={project.title.split(' – ')[0]} />}
-          {c.banner && <div className="story__banner"><img src={c.banner} alt="" /></div>}
+          {c.banner && <div className="story__banner"><ResponsiveImg src={c.banner} sizes={HERO_SIZES} alt="" loading="lazy" /></div>}
           {c.video && <div className="story__banner"><video src={c.video} poster={c.images[0]} controls muted loop playsInline preload="none" /></div>}
           {c.images.length > 0 && <div className={'story__grid story__grid--' + (c.cols || 2)}>
-            {c.images.map((src, i) => <img key={i} src={src} alt={c.heading} loading="lazy" />)}
+            {c.images.map((src, i) => <ResponsiveImg key={i} src={src} sizes={GRID_SIZES[c.cols || 2] || GRID_SIZES[2]} alt={c.heading} loading="lazy" />)}
           </div>}
           {c.link && <a className="story__btn story__btn--inline" href={c.link.href} target="_blank" rel="noopener noreferrer">{c.link.label}</a>}
           {c.note && <p className="story__note">{c.note}</p>}

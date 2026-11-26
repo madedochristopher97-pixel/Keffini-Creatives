@@ -13,7 +13,8 @@
 .story__chapter { padding-top: clamp(56px, 8vw, 120px); }
 .story__chapter h2 { font-weight: 500; font-size: clamp(24px, 3vw, 44px); letter-spacing: -.03em; margin: 0 0 24px; }
 .story__chapter > p { font-size: clamp(15px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -.02em; max-width: 120ch; margin: 0 0 32px; }
-.story__banner img, .story__grid img { width: 100%; display: block; border-radius: 10px; background: #efe9d3; }
+.story__banner picture, .story__grid picture { display: contents; }
+.story__banner img, .story__grid img { width: 100%; height: auto; display: block; border-radius: 10px; background: #efe9d3; }
 .story__banner { margin-bottom: 16px; } .story__banner img { aspect-ratio: 16 / 7; object-fit: cover; }
 .story__grid { display: grid; gap: clamp(12px, 1.6vw, 24px); }
 .story__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

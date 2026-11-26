@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ResponsiveImg from '../common/ResponsiveImg'
 import './beforeAfter.css'
 
 export interface BeforeAfterProps {
@@ -80,7 +81,7 @@ export default function BeforeAfter({ before, after, poster, url, name }: Before
         <div className="ba__window">
           <Chrome url={url} old />
           <div className="ba__screen ba__screen--before">
-            <img src={before} alt={`The old ${name} homepage`} loading="lazy" />
+            <ResponsiveImg src={before} sizes="(max-width: 899px) 70vw, 420px" alt={`The old ${name} homepage`} loading="lazy" />
           </div>
         </div>
       </figure>

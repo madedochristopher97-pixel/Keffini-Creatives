@@ -1,34 +1,30 @@
 import type { ImgHTMLAttributes } from 'react'
-import manifest from '../../data/responsiveImages.json'
-
-type Entry = { width: number; height: number; widths: number[] }
-const IMAGES = manifest as Record<string, Entry>
-
-const variant = (src: string, w: number, ext: string) => src.replace(/\.[a-z0-9]+$/i, `-${w}.${ext}`)
-const srcSet = (src: string, e: Entry, ext: string) => e.widths.map(w => `${variant(src, w, ext)} ${w}w`).join(', ')
+import { capSizes, responsiveSet } from '../../utils/responsiveImages'
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'fetchPriority'> & {
   src: string
+  /** Rendered width of the image (CSS media-condition list); lets phones pick a small file. */
   sizes: string
   /** Above-the-fold (LCP) image: download it first. */
   priority?: boolean
 }
 
 /**
- * <img> that serves AVIF/WebP at the right width when the image has been run through
- * scripts/optimize-images.py (listed in data/responsiveImages.json); otherwise a plain <img>.
+ * <img> that serves resized WebP (and AVIF when available) copies made by
+ * scripts/optimize-images.py; images without copies render as a plain <img>.
  * Intrinsic width/height are set so the browser reserves space before the file arrives.
  */
 export default function ResponsiveImg({ src, sizes, priority, ...rest }: Props) {
   // React 18 only knows the lowercase attribute.
   const img = priority ? { ...rest, fetchpriority: 'high' } as typeof rest : rest
-  const e = IMAGES[src]
-  if (!e) return <img src={src} decoding="async" {...img} />
+  const set = responsiveSet(src)
+  if (!set) return <img src={src} decoding="async" {...img} />
+  const slot = capSizes(sizes)
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet(src, e, 'avif')} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(src, e, 'webp')} sizes={sizes} />
-      <img src={src} width={e.width} height={e.height} decoding="async" {...img} />
+      {set.avif && <source type="image/avif" srcSet={set.avif} sizes={slot} />}
+      <source type="image/webp" srcSet={set.webp} sizes={slot} />
+      <img src={src} width={set.width} height={set.height} decoding="async" {...img} />
     </picture>
   )
 }

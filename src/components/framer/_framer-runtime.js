@@ -222,6 +222,8 @@ var __toBinary = /* @__PURE__ */ (() => {
 })();
 
 // github:framer.js
+// Port patch: resized local images (StaticImage).
+import { capSizes, responsiveSet } from "../../utils/responsiveImages";
 import { createContext } from "react";
 import { useEffect, useLayoutEffect } from "react";
 import * as React from "react";
@@ -26835,13 +26837,17 @@ function StaticImage({
     onImageLoad,
     onImageMount
   } = useDecodingAttribute(avoidAsyncDecoding);
-  const {
+  let {
     srcSet,
     src
   } = !("srcSet" in image) ? getSrcSet(image.nodeFixedSize, image, source) : {
     src: source,
     srcSet: image.srcSet
   };
+  // Port patch: local /images/... files get the resized WebP copies made by
+  // scripts/optimize-images.py, so phones download a small file (see src/utils/responsiveImages.ts).
+  const kcSet = responsiveSet(src);
+  if (kcSet) srcSet = kcSet.webp;
   return (
     // eslint-disable-next-line framer-studio/require-async-decoding -- we conditionally apply it
     /* @__PURE__ */ jsx("img", {
@@ -26850,9 +26856,9 @@ function StaticImage({
       decoding,
       fetchPriority: image.fetchPriority,
       loading: image.loading,
-      width: image.pixelWidth,
-      height: image.pixelHeight,
-      sizes: srcSet ? image.sizes : void 0,
+      width: kcSet ? kcSet.width : image.pixelWidth,
+      height: kcSet ? kcSet.height : image.pixelHeight,
+      sizes: kcSet ? capSizes(image.sizes) : srcSet ? image.sizes : void 0,
       srcSet,
       src,
       onLoad: onImageLoad,

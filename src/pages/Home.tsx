@@ -18,6 +18,8 @@ import Footer from '../components/framer/Footer'
 import SEO from '../components/layout/SEO'
 import { useBreakpoint } from '../components/framer/_responsive-runtime.js'
 import { useScrollReveal } from '../utils/effects/useScrollReveal'
+import ResponsiveImg from '../components/common/ResponsiveImg'
+import { capSizes, responsiveSet } from '../utils/responsiveImages'
 import './home.css'
 
 const FAQS = [
@@ -109,23 +111,30 @@ const LOOP_PHOTOS = [1, 2, 3, 4, 5, 6].map(n => `/images/loop/loop-${n}.jpg`)
 
 // Simple, reliable cross-fade through all six photos in order. Replaces the Framer
 // ImageLoopCard, whose own built-in 1s auto-advance fought this parent's timer and made
-// the loop stutter/jump back to the previous photo. All six <img> are in the DOM, so they
-// preload together and each fade is just an opacity swap.
+// the loop stutter/jump back to the previous photo. Photos are added to the DOM one step
+// ahead of the fade (current + next), so phones don't download all six up front; each
+// fade is still just an opacity swap on an already-loaded image.
+const LOOP_SIZES = '(max-width: 809px) 100vw, 50vw'
+// Must match what CardWorks hands the browser (it passes 100vw) so the warmed file is the one used.
+const WORK_SIZES = '100vw'
 function ImageLoop({ interval = 2600 }) {
   const [i, setI] = useState(0)
+  const [ready, setReady] = useState(2) // photos [0, ready) are mounted
   useEffect(() => {
     const id = setInterval(() => setI(n => (n + 1) % LOOP_PHOTOS.length), interval)
     return () => clearInterval(id)
   }, [interval])
+  useEffect(() => { setReady(r => Math.min(LOOP_PHOTOS.length, Math.max(r, i + 2))) }, [i])
   return (
     <div className="home-loop">
-      {LOOP_PHOTOS.map((src, j) => (
-        <img
+      {LOOP_PHOTOS.slice(0, ready).map((src, j) => (
+        <ResponsiveImg
           key={src}
           src={src}
+          sizes={LOOP_SIZES}
           alt=""
           aria-hidden={j !== i}
-          loading="eager"
+          loading="lazy"
           className={'home-loop__img' + (j === i ? ' is-active' : '')}
         />
       ))}
@@ -135,9 +144,18 @@ function ImageLoop({ interval = 2600 }) {
 
 export default function Home() {
   useScrollReveal()
-  // Warm the browser cache for the Latest Works covers so they appear without a load delay.
+  // Warm the browser cache for the Latest Works covers (the resized copy this screen will use)
+  // once the page has loaded, so they appear without a delay but don't compete with the hero.
   useEffect(() => {
-    WORK_COVERS.forEach(src => { const img = new Image(); img.src = src })
+    const warm = () => WORK_COVERS.forEach(src => {
+      const img = new Image()
+      const set = responsiveSet(src)
+      if (set) { img.sizes = capSizes(WORK_SIZES); img.srcset = set.webp }
+      img.src = src as string
+    })
+    const ric = (window as any).requestIdleCallback as ((cb: () => void) => number) | undefined
+    const id = ric ? ric(warm) : window.setTimeout(warm, 1500)
+    return () => { ric ? (window as any).cancelIdleCallback(id) : clearTimeout(id) }
   }, [])
   const bp = useBreakpoint()
   const mobile = bp === 'base' || bp === 'sm'
