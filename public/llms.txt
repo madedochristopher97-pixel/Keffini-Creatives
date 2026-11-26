@@ -31,6 +31,7 @@ Keffini Creative Studio pairs strategic design thinking with production-grade en
 - [Foundations of Movement (F.O.M. Studio)](https://www.instagram.com/foundations.of.movement/): Westlands dance studio identity, mascot characters, oversized apparel, and logbook system.
 - [Ivory Horizons Tours](https://www.instagram.com/ivoryhorizons/): Luxury East African safari branding, vehicle livery across Kenya/Tanzania/Uganda/Rwanda, and collateral.
 - [Squeaky Clean](https://www.instagram.com/squeakyclean_/): Visual identity, bubbly foam Q mark, stationery, and uniforms for Kitengela cleaning service.
+- [mDarasa Website Redesign](https://www.keffinicreativestudio.com/projects/mdarasa): Full homepage redesign for a Kenyan online accounting college (KASNEB/CPA courses): branded calculator preloader, animated hero, smooth scrolling, and a clearer path from courses and fees to enrolment. Live site: https://mdarasa.com. The case study shows the old and new homepage side by side.
 - [Bills On Solar Platform](https://www.keffinicreativestudio.com/projects): Corporate and e-commerce web platform for Kenyan solar energy provider with product catalogue, cart, quote form, and AI assistant (developed by partner Harry / Harrison Ndeke).
 - [Standout Growth](https://www.keffinicreativestudio.com/projects): Personal brand coaching platform for Alice Ngatia with interactive quiz funnel, course sales, and newsletter integration.
 

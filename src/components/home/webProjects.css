@@ -24,3 +24,4 @@
 .webp__meta li { border: 1.5px solid var(--kc-ink); border-radius: 999px; padding: 4px 14px; font-size: 13px; }
 .webp__by { margin: 4px 0 0; font-size: 13px; opacity: .55; }
 @media (max-width: 899px) { .webp__grid { grid-template-columns: minmax(0, 1fr); } .webp__visit { opacity: 1; transform: none; } }
+

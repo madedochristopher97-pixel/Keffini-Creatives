@@ -137,7 +137,12 @@
 - **Industry**: Feminine Holistic Wellness & Ritual Care
 - **Deliverables**: Earth-toned, calming natural visual identity, botanical label design, linen pouch packaging, and mindful thank-you stationery.
 
-### 3.11 Corporate Web Showcase (Harry / Harrison Ndeke Collaboration)
+### 3.11 mDarasa — Website Redesign (2026)
+- **Client**: mDarasa (https://mdarasa.com), online accounting college in Kenya (KASNEB, CPA and short courses)
+- **Work**: Redesign of a template-style homepage into a branded experience: calculator-themed preloader, animated hero ("According to our calculations..."), smooth scrolling, course and fees sections, testimonials, FAQ and enrolment calls to action.
+- **Case study**: https://www.keffinicreativestudio.com/projects/mdarasa (before/after: old homepage screenshot vs a screen recording of the new site)
+
+### 3.12 Corporate Web Showcase (Harry / Harrison Ndeke Collaboration)
 - **Bills On Solar**: High-performance corporate solar energy website with product catalogue, interactive quotation calculator, cart, AI assistant, and blog.
 - **Standout Growth**: Personal branding platform for Alice Ngatia featuring interactive quiz assessments, course checkout, and content hub.
 

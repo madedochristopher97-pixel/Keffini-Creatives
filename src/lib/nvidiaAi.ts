@@ -22,11 +22,14 @@ export function buildStudioKnowledgeBase(): string {
   const webSummaries = WEB_PROJECTS.map(w => {
     return [
       `### ${w.title} (${w.client}) — Live Web Showcase`,
-      `Year: ${w.year} | Built by: ${w.builtBy} (Harrison Ndeke / Harry, Keffini's Web Engineering Partner)`,
+      w.builtBy
+        ? `Year: ${w.year} | Built by: ${w.builtBy} (Harrison Ndeke / Harry, Keffini's Web Engineering Partner)`
+        : `Year: ${w.year} | Designed and built by Keffini Creative Studio`,
+      w.page ? `Case study (before/after redesign): https://www.keffinicreativestudio.com${w.page}` : '',
       `Summary: ${w.summary}`,
       `Features: ${w.features.join(', ')}`,
       `External URL: ${w.url}`,
-    ].join('\n')
+    ].filter(Boolean).join('\n')
   }).join('\n\n')
 
   return `

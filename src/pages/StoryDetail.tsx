@@ -6,6 +6,7 @@ import Footer from '../components/framer/Footer'
 import SEO from '../components/layout/SEO'
 import { useBreakpoint } from '../components/framer/_responsive-runtime.js'
 import { useScrollReveal } from '../utils/effects/useScrollReveal'
+import BeforeAfter from '../components/projects/BeforeAfter'
 import './storyDetail.css'
 
 /** Multi-chapter case study (title, facts, hero, numbered chapters with image grids). Data: ProjectDetail.chapters */
@@ -99,8 +100,8 @@ export default function StoryDetail({ project }) {
           <h1>{project.title}</h1>
           <p>{project.intro}</p>
           {/^https?:/.test(project.link)
-            ? <a href={project.link} target="_blank" rel="noopener noreferrer" className="story__btn">Handles Link <span>↗</span></a>
-            : <Link to={project.link} className="story__btn">Handles Link <span>↗</span></Link>}
+            ? <a href={project.link} target="_blank" rel="noopener noreferrer" className="story__btn">{project.linkLabel || 'Handles Link'} <span>↗</span></a>
+            : <Link to={project.link} className="story__btn">{project.linkLabel || 'Handles Link'} <span>↗</span></Link>}
         </div>
         <dl className="story__facts">
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -111,6 +112,7 @@ export default function StoryDetail({ project }) {
         <section className="story__chapter" key={c.heading}>
           <h2>{c.heading}</h2>
           <p>{c.body}</p>
+          {c.beforeAfter && <BeforeAfter {...c.beforeAfter} name={project.title.split(' – ')[0]} />}
           {c.banner && <div className="story__banner"><img src={c.banner} alt="" /></div>}
           {c.video && <div className="story__banner"><video src={c.video} poster={c.images[0]} controls muted loop playsInline preload="none" /></div>}
           {c.images.length > 0 && <div className={'story__grid story__grid--' + (c.cols || 2)}>

@@ -15,7 +15,20 @@ export interface ProjectDetail {
   images: string[] // 8 slots: 1 hero banner, 2-4 and 5-7 grids, 8 closing banner
   sections: { heading: string; body: string }[] // 3 sections
   // Optional multi-chapter layout (rendered by StoryDetail instead of the 3-section Framer Detail)
-  chapters?: { heading: string; body: string; images: string[]; cols?: number; banner?: string; note?: string; video?: string; link?: { label: string; href: string } }[]
+  chapters?: {
+    heading: string
+    body: string
+    images: string[]
+    cols?: number
+    banner?: string
+    note?: string
+    video?: string
+    link?: { label: string; href: string }
+    /** Website redesign presentation (old full-page screenshot vs a recording of the new site). */
+    beforeAfter?: { before: string; after: string; poster: string; url: string }
+  }[]
+  /** Label for the top link button (default "Handles Link"). */
+  linkLabel?: string
   heroPosition?: string
   placeholder?: boolean
 }
@@ -66,6 +79,42 @@ const base = (slug: string, name: string, industry: string, category: string): P
 }
 
 export const PROJECTS: ProjectDetail[] = [
+  {
+    // Web redesign case study. Not in PROJECT_ROWS (it is a web project): its card lives in
+    // data/webProjects.ts (Web Development filter) and links here.
+    slug: 'mdarasa',
+    listTitle: 'mDarasa - Website Redesign',
+    title: 'mDarasa – Website Redesign',
+    intro:
+      'mDarasa is an online accounting college in Kenya, teaching KASNEB courses such as CPA, ATD and CIFA, plus short courses, live and on demand. We redesigned its website from the ground up so that studying online looks as credible and modern as the courses themselves.',
+    link: 'https://mdarasa.com',
+    linkLabel: 'Visit live site',
+    year: '2026',
+    industry: 'Online Education',
+    category: 'Web Design & Development',
+    timeline: 'TBC',
+    images: ['/images/mdarasa/cover.jpg'],
+    heroPosition: 'center top',
+    sections: [],
+    chapters: [
+      {
+        heading: '01 / Before and after',
+        body: 'The old homepage stacked familiar template sections one after another: mission and vision cards, counters, an FAQ, testimonials and a newsletter form. The new site opens with a calculator preloader and a hero that sums up the promise in one line, You + Tutor = CPA, then moves through the courses, how online study works, student stories and the FAQ before ending on a clear call to enrol.',
+        images: [],
+        beforeAfter: {
+          before: '/images/mdarasa/before.webp',
+          after: '/images/mdarasa/after.mp4',
+          poster: '/images/mdarasa/after-poster.jpg',
+          url: 'https://mdarasa.com',
+        },
+      },
+      {
+        heading: '02 / What changed',
+        body: 'Brand first: the red graduation cap and wordmark lead, and a calculator motif runs from the loading screen into the hero. A clearer structure: KASNEB courses, short courses and the full course list come first, followed by how studying works, live or on demand. Motion with a purpose: smooth scrolling and gentle reveals keep a long page easy to follow. And one next step everywhere: Log In and Enroll now stay in the navigation from the first screen to the footer.',
+        images: [],
+      },
+    ],
+  },
   {
     slug: 'starcall-phones',
     listTitle: 'StarCall Phones - Branding & App',

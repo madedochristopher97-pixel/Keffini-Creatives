@@ -1,5 +1,6 @@
-// Web development projects, built by Harry (Harrison Ndeke), Keffini's development partner.
-// Shown on the Projects page as live-site showcases (they link out, no case-study page).
+// Web projects shown on the Projects page (Web Development filter) as browser-frame cards.
+// Bills On Solar and Standout Growth were built by Harry (Harrison Ndeke), Keffini's development partner.
+// A project with `page` links to its case study on this site (e.g. mDarasa's before/after) instead of the live site.
 export interface WebProject {
   slug: string
   title: string
@@ -9,10 +10,27 @@ export interface WebProject {
   url: string
   summary: string
   features: string[]
-  builtBy: string
+  builtBy?: string
+  /** Internal case-study route; when set, the card opens it instead of the live site. */
+  page?: string
+  /** object-position for the card image (default: top). */
+  imagePosition?: string
 }
 
 export const WEB_PROJECTS: WebProject[] = [
+  {
+    slug: 'mdarasa',
+    title: 'mDarasa',
+    client: 'Website redesign · Online accounting college',
+    year: '2026',
+    image: '/images/mdarasa/cover.jpg',
+    imagePosition: 'center 30%',
+    url: 'https://mdarasa.com',
+    page: '/projects/mdarasa',
+    summary:
+      'A full redesign for one of Kenya’s online accounting colleges, from a template homepage to a branded experience. See the before and after.',
+    features: ['100% redesign', 'Web design', 'Animated preloader & hero', 'Smooth scroll'],
+  },
   {
     slug: 'bills-on-solar',
     title: 'Bills On Solar',
