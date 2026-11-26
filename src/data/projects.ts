@@ -104,7 +104,7 @@ export const PROJECTS: ProjectDetail[] = [
         beforeAfter: {
           before: '/images/mdarasa/before.webp',
           after: '/images/mdarasa/after.mp4',
-          poster: '/images/mdarasa/after-poster.jpg',
+          poster: '/images/mdarasa/after-poster.webp',
           url: 'https://mdarasa.com',
         },
       },

@@ -1,4 +1,5 @@
 import { WEB_PROJECTS } from '../../data/webProjects'
+import ResponsiveImg from '../common/ResponsiveImg'
 import './webProjects.css'
 
 /**
@@ -15,7 +16,7 @@ export default function WebProjects({ heading = true }: { heading?: boolean }) {
         </header>
       )}
       <div className="webp__grid">
-        {WEB_PROJECTS.map(p => {
+        {WEB_PROJECTS.map((p, i) => {
           const internal = !!p.page
           return (
             <article className="webp__card" key={p.slug}>
@@ -29,7 +30,7 @@ export default function WebProjects({ heading = true }: { heading?: boolean }) {
                   <i /><i /><i />
                   <span>{p.url.replace(/^https?:\/\//, '')}</span>
                 </div>
-                <div className="webp__img"><img src={p.image} alt={p.title + (internal ? ' project cover' : ' website')} loading="lazy" style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined} /></div>
+                <div className="webp__img"><ResponsiveImg src={p.image} sizes="(max-width: 899px) calc(100vw - 32px), (min-width: 1440px) 680px, 46vw" alt={p.title + (internal ? ' project cover' : ' website')} loading={i < 2 && !heading ? 'eager' : 'lazy'} style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined} /></div>
                 <span className="webp__visit">{internal ? 'View project' : 'Visit live site'} <b>↗</b></span>
               </a>
               <div className="webp__meta">

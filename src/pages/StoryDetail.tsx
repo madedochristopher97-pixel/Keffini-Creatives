@@ -6,6 +6,7 @@ import Footer from '../components/framer/Footer'
 import SEO from '../components/layout/SEO'
 import { useBreakpoint } from '../components/framer/_responsive-runtime.js'
 import { useScrollReveal } from '../utils/effects/useScrollReveal'
+import ResponsiveImg from '../components/common/ResponsiveImg'
 import BeforeAfter from '../components/projects/BeforeAfter'
 import './storyDetail.css'
 
@@ -107,7 +108,7 @@ export default function StoryDetail({ project }) {
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
       </section>
-      <div className="story__hero"><img src={project.images[0]} alt={project.title} style={{ objectPosition: project.heroPosition || 'center' }} /></div>
+      <div className="story__hero"><ResponsiveImg src={project.images[0]} sizes="(min-width: 1440px) 1248px, 90vw" alt={project.title} priority style={{ objectPosition: project.heroPosition || 'center' }} /></div>
       {project.chapters.map(c => (
         <section className="story__chapter" key={c.heading}>
           <h2>{c.heading}</h2>

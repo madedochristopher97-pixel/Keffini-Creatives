@@ -1,0 +1,33 @@
+{
+  "/images/mdarasa/cover.jpg": {
+    "width": 2400,
+    "height": 1647,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600,
+      2400
+    ]
+  },
+  "/images/web/bills-on-solar.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/web/standout-growth.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ]
+  }
+}
